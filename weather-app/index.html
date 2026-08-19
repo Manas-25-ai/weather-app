@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline — Weather Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TOP BAR: API KEY SETUP ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <span class="brand-name">Skyline</span>
+    </div>
+
+    <form id="apiKeyForm" class="api-key-form">
+      <label for="apiKeyInput" class="sr-only">OpenWeather API key</label>
+      <input
+        type="password"
+        id="apiKeyInput"
+        placeholder="Paste your OpenWeather API key"
+        autocomplete="off"
+      />
+      <button type="submit" id="apiKeySave">Save key</button>
+      <a href="https://home.openweathermap.org/users/sign_up" target="_blank" rel="noopener" class="get-key-link">
+        Get a free key ↗
+      </a>
+    </form>
+    <p id="apiKeyStatus" class="api-key-status"></p>
+  </header>
+
+  <!-- ============ HERO: SPLIT DASHBOARD ============ -->
+  <main>
+    <section class="hero">
+
+      <!-- LEFT: location controls -->
+      <div class="panel panel-left">
+        <p class="eyebrow">Today's sky</p>
+        <h1 class="headline">Where are we<br />looking today?</h1>
+
+        <form id="searchForm" class="search-form">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter a city, e.g. Kanpur"
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn">Search</button>
+        </form>
+
+        <button type="button" id="geoBtn" class="geo-btn">
+          <span class="geo-dot"></span> Use my current location
+        </button>
+
+        <p id="errorMsg" class="error-msg" hidden></p>
+
+        <div id="quickFacts" class="quick-facts" hidden>
+          <div class="fact">
+            <span class="fact-label">Feels like</span>
+            <span class="fact-value" id="factFeelsLike">—</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Wind</span>
+            <span class="fact-value" id="factWind">—</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Pressure</span>
+            <span class="fact-value" id="factPressure">—</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Sunrise / Sunset</span>
+            <span class="fact-value" id="factSun">—</span>
+          </div>
+        </div>
+
+        <div class="scroll-hint">
+          <span>5-day outlook below</span>
+          <span class="arrow">↓</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: video backdrop + live readout -->
+      <div class="panel panel-right" id="videoPanel">
+        <video
+          id="weatherVideo"
+          class="weather-video"
+          autoplay
+          muted
+          loop
+          playsinline
+        >
+          <source id="weatherVideoSource" src="" type="video/mp4" />
+        </video>
+        <div class="video-fallback" id="videoFallback"></div>
+
+        <div class="video-overlay-top">
+          <p id="cityName" class="city-name">Search a city to begin</p>
+          <p id="conditionText" class="condition-text">—</p>
+        </div>
+
+        <div class="video-overlay-bottom">
+          <div class="temp-block">
+            <span id="tempValue" class="temp-value">—</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="stat-block">
+            <div class="stat">
+              <span class="stat-icon">💧</span>
+              <span id="humidityValue" class="stat-value">—</span>
+              <span class="stat-label">Humidity</span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">🌡</span>
+              <span id="highLowValue" class="stat-value">—</span>
+              <span class="stat-label">High / Low</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ FORECAST SECTION (scroll down) ============ -->
+    <section class="forecast-section" id="forecastSection">
+      <p class="eyebrow eyebrow-center">Next 5 days</p>
+      <h2 class="forecast-heading">The week ahead</h2>
+
+      <div class="chart-wrap">
+        <canvas id="forecastChart" height="280"></canvas>
+      </div>
+
+      <div id="forecastCards" class="forecast-cards"></div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Built with the OpenWeather API · Data updates on each search</p>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
